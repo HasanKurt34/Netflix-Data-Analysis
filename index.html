@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Veri Analizi Dashboard</title>
+    <meta name="description" content="Netflix içerik verilerinin kapsamlı analizi - türler, yıllar ve trendler">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="netflix-logo">N</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <p class="loading-text">Veriler analiz ediliyor...</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">N</div>
+                    <div class="logo-text">
+                        <h1>Netflix Veri Analizi</h1>
+                        <p class="subtitle">İçerik Trendleri & İstatistikler</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-stat" id="total-count-stat">
+                        <span class="stat-number" id="total-count">0</span>
+                        <span class="stat-label">Toplam İçerik</span>
+                    </div>
+                    <div class="header-stat" id="country-count-stat">
+                        <span class="stat-number" id="country-count">0</span>
+                        <span class="stat-label">Ülke</span>
+                    </div>
+                    <div class="header-stat" id="genre-count-stat">
+                        <span class="stat-number" id="genre-count">0</span>
+                        <span class="stat-label">Tür</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card" id="kpi-movies">
+                    <div class="kpi-icon movie-icon">🎬</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="movie-count">0</span>
+                        <span class="kpi-label">Film</span>
+                        <div class="kpi-bar">
+                            <div class="kpi-bar-fill movie-bar" id="movie-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-shows">
+                    <div class="kpi-icon show-icon">📺</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="show-count">0</span>
+                        <span class="kpi-label">Dizi</span>
+                        <div class="kpi-bar">
+                            <div class="kpi-bar-fill show-bar" id="show-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card" id="kpi-peak">
+                    <div class="kpi-icon peak-icon">🚀</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="peak-year">-</span>
+                        <span class="kpi-label">En Yoğun Yıl</span>
+                        <div class="kpi-bar">
+                            <div class="kpi-bar-fill peak-bar" id="peak-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Grid -->
+            <section class="charts-grid">
+                <!-- Film vs Dizi Doughnut -->
+                <div class="chart-card" id="chart-type-dist">
+                    <div class="chart-header">
+                        <h2>Film vs Dizi Dağılımı</h2>
+                        <span class="chart-badge">Oran Analizi</span>
+                    </div>
+                    <div class="chart-container doughnut-container">
+                        <canvas id="typeChart"></canvas>
+                        <div class="doughnut-center" id="doughnut-center">
+                            <span class="doughnut-percent" id="doughnut-percent">0%</span>
+                            <span class="doughnut-label">Film</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yıllara Göre İçerik -->
+                <div class="chart-card wide" id="chart-yearly">
+                    <div class="chart-header">
+                        <h2>Yıllara Göre İçerik Artışı</h2>
+                        <span class="chart-badge">Trend Analizi</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="yearlyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top 10 Türler -->
+                <div class="chart-card" id="chart-genres">
+                    <div class="chart-header">
+                        <h2>En Popüler 10 Tür</h2>
+                        <span class="chart-badge">Tür Analizi</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ülkelere Göre İçerik -->
+                <div class="chart-card" id="chart-countries">
+                    <div class="chart-header">
+                        <h2>En Çok İçerik Üreten Ülkeler</h2>
+                        <span class="chart-badge">Ülke Analizi</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="countryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Rating Dağılımı -->
+                <div class="chart-card" id="chart-ratings">
+                    <div class="chart-header">
+                        <h2>İçerik Yaş Sınıfı Dağılımı</h2>
+                        <span class="chart-badge">Rating Analizi</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ratingChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Yıl Bazında Film vs Dizi -->
+                <div class="chart-card wide" id="chart-yearly-type">
+                    <div class="chart-header">
+                        <h2>Yıl Bazında Film vs Dizi Trendi</h2>
+                        <span class="chart-badge">Karşılaştırma</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="yearlyTypeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insights Section -->
+            <section class="insights-section" id="insights-section">
+                <h2 class="section-title">📌 Önemli Bulgular</h2>
+                <div class="insights-grid" id="insights-grid">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Netflix Veri Analizi Dashboard • Kaggle Netflix Dataset</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

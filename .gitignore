@@ -1,0 +1,15 @@
+# Python
+convert.py
+__pycache__/
+*.pyc
+
+# CSV data file (too large for git, JS version is used)
+netflix_titles.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
