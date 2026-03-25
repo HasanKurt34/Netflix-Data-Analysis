@@ -3,6 +3,9 @@ convert.py
 __pycache__/
 *.pyc
 
+# Generated output
+grafikler/
+
 # CSV data file (too large for git, JS version is used)
 netflix_titles.csv
 
